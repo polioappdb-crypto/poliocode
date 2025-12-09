@@ -1,0 +1,400 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ensure full viewport coverage */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+#__next {
+  min-height: 100vh;
+}
+
+body {
+  background: linear-gradient(135deg, rgba(147, 197, 253, 0.15) 0%, rgba(191, 219, 254, 0.1) 60%);
+  min-height: 100vh;
+}
+
+/* Enhanced Background Classes with Beautiful Diffusion Effects */
+@layer components {
+  .bg-polio-primary {
+    @apply relative min-h-screen;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.25) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(99, 102, 241, 0.2) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(37, 99, 235, 0.08) 0%, rgba(59, 130, 246, 0.04) 100%),
+      url('/bg1.png');
+    background-size: cover, cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .bg-polio-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 25% 25%, rgba(59, 130, 246, 0.15) 0%, transparent 70%),
+      radial-gradient(circle at 75% 75%, rgba(139, 92, 246, 0.1) 0%, transparent 70%),
+      linear-gradient(135deg, rgba(37, 99, 235, 0.4) 0%, rgba(59, 130, 246, 0.3) 50%, rgba(99, 102, 241, 0.4) 100%);
+    backdrop-filter: blur(2px) saturate(120%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .bg-polio-primary > * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .bg-polio-subtle {
+    @apply relative min-h-screen;
+    background-image: 
+      radial-gradient(circle at top right, rgba(147, 197, 253, 0.15) 0%, transparent 50%),
+      linear-gradient(135deg, 
+        rgba(248, 250, 252, 0.98) 0%, 
+        rgba(241, 245, 249, 0.95) 50%, 
+        rgba(226, 232, 240, 0.98) 100%),
+      url('/bg1.png');
+    background-size: cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .bg-polio-subtle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 40% 60%, rgba(59, 130, 246, 0.03) 0%, transparent 60%),
+      radial-gradient(circle at 60% 40%, rgba(147, 197, 253, 0.02) 0%, transparent 60%);
+    backdrop-filter: blur(2px) saturate(105%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .bg-polio-subtle > * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .bg-polio-dashboard {
+    @apply relative min-h-screen;
+    background-image:
+      radial-gradient(ellipse at 20% 20%, rgba(59, 130, 246, 0.06) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 80%, rgba(147, 197, 253, 0.04) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 250, 252, 0.94) 100%),
+      url('/bg1.png');
+    background-size: cover, cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+  }
+  
+  .bg-polio-dashboard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at top left, rgba(59, 130, 246, 0.03) 0%, transparent 60%),
+      radial-gradient(circle at bottom right, rgba(147, 197, 253, 0.02) 0%, transparent 60%);
+    backdrop-filter: blur(1px) saturate(102%);
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  .bg-polio-dashboard > * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .bg-polio-card {
+    @apply relative;
+    background-image: 
+      radial-gradient(ellipse at center, rgba(255, 255, 255, 0.4) 0%, transparent 70%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(248, 250, 252, 0.1) 100%),
+      url('/bg1.png');
+    background-size: cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+  
+  .bg-polio-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at top, rgba(255, 255, 255, 0.3) 0%, transparent 70%),
+      linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.92) 0%, 
+        rgba(248, 250, 252, 0.88) 50%, 
+        rgba(241, 245, 249, 0.92) 100%);
+    backdrop-filter: blur(12px) saturate(120%);
+    border-radius: inherit;
+    z-index: 1;
+  }
+  
+  .bg-polio-card > * {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .content-overlay {
+    @apply relative z-10;
+  }
+  
+  .glass-effect {
+    background: 
+      linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 100%),
+      radial-gradient(ellipse at top, rgba(59, 130, 246, 0.1) 0%, transparent 70%);
+    backdrop-filter: blur(20px) saturate(180%) brightness(110%);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 
+      0 25px 45px rgba(0, 0, 0, 0.1),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .floating-card {
+    @apply transform transition-all duration-300 hover:scale-105 hover:shadow-xl;
+    background: 
+      linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.1) 100%),
+      radial-gradient(ellipse at bottom left, rgba(147, 197, 253, 0.1) 0%, transparent 50%);
+    backdrop-filter: blur(15px) saturate(150%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    box-shadow: 
+      0 20px 40px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .diffused-overlay {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .diffused-overlay::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 70% 70%, rgba(147, 197, 253, 0.08) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(248, 250, 252, 0.4) 100%);
+    backdrop-filter: blur(8px) saturate(120%);
+    border-radius: inherit;
+    z-index: -1;
+  }
+  
+  .bg-diffused {
+    background-image: 
+      radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(147, 197, 253, 0.08) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(248, 250, 252, 0.6) 100%),
+      url('/bg1.png');
+    background-size: cover, cover, cover, cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    position: relative;
+  }
+  
+  .bg-diffused::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 40% 60%, rgba(99, 102, 241, 0.05) 0%, transparent 60%),
+      radial-gradient(circle at 60% 40%, rgba(139, 92, 246, 0.04) 0%, transparent 60%);
+    backdrop-filter: blur(4px) saturate(115%);
+    z-index: 1;
+  }
+  
+  .bg-diffused > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+/* Utility classes for beautiful integration */
+@layer utilities {
+  .fade-edges {
+    mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 100%);
+  }
+  
+  .soft-shadow {
+    box-shadow: 
+      0 4px 20px rgba(0, 0, 0, 0.05),
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  
+  .polio-glow {
+    box-shadow: 
+      0 0 20px rgba(59, 130, 246, 0.2),
+      0 0 40px rgba(59, 130, 246, 0.1),
+      0 4px 20px rgba(0, 0, 0, 0.05);
+  }
+  
+  /* Mobile-optimized spacing and sizing */
+  .mobile-optimized {
+    @apply px-4 py-2 sm:px-6 sm:py-4;
+  }
+  
+  .mobile-text {
+    @apply text-sm sm:text-base lg:text-lg;
+  }
+  
+  .mobile-icon {
+    @apply h-5 w-5 sm:h-6 sm:w-6 lg:h-7 lg:w-7;
+  }
+  
+  .mobile-button {
+    @apply px-3 py-2 text-sm sm:px-4 sm:py-2.5 sm:text-base;
+  }
+  
+  .mobile-card {
+    @apply p-4 sm:p-6 lg:p-8 mx-2 sm:mx-4 lg:mx-6;
+  }
+  
+  /* Floating animation for particles */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-30px) rotate(120deg); }
+    66% { transform: translateY(-60px) rotate(240deg); }
+  }
+  
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  /* Smooth transitions optimized for mobile */
+  .smooth-mobile {
+    @apply transition-all duration-200 ease-out;
+  }
+  
+  /* Mobile-safe scrolling */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Sticky navigation enhancements */
+  .sticky-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sticky-tabs {
+    position: sticky;
+    top: 4rem; /* 64px header height */
+    z-index: 40;
+    backdrop-filter: blur(10px) saturate(150%);
+    padding-bottom: 1rem;
+  }
+  
+  @media (min-width: 640px) {
+    .sticky-tabs {
+      top: 4.5rem; /* 72px header height on sm+ */
+    }
+  }
+  
+  /* Ensure smooth scrolling and proper spacing */
+  .dashboard-content {
+    scroll-margin-top: 8rem; /* Account for sticky elements */
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
